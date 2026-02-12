@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import Header from './Header';
 import Sidebar from './Sidebar';
+import Footer from './Footer';
 import { cn } from '../../lib/utils';
 
 export default function Layout({ children }) {
@@ -39,6 +40,8 @@ export default function Layout({ children }) {
                     {children}
                 </div>
             </main>
+
+            <Footer isCollapsed={isCollapsed} />
         </div>
     );
 }

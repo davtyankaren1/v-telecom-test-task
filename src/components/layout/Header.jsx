@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Bell, ChevronsLeft, ChevronsRight } from 'lucide-react';
 import ThemeToggle from '../ui/ThemeToggle';
 import { cn } from '../../lib/utils';
-import NotificationsDropdown from '../dashboard/NotificationsDropdown';
+import NotificationsDropdown from '../dashboard/other/NotificationsDropdown';
 
 export default function Header({ toggleSidebar, isCollapsed }) {
     const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
@@ -25,11 +25,9 @@ export default function Header({ toggleSidebar, isCollapsed }) {
         <header
             className={cn(
                 "fixed top-0 right-0 left-0 z-40 h-16 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 transition-all duration-300",
-                "ml-0 lg:ml-[var(--sidebar-width)]"
+                "ml-0",
+                isCollapsed ? "lg:ml-20" : "lg:ml-60"
             )}
-            style={{
-                '--sidebar-width': isCollapsed ? '5rem' : '15rem',
-            }}
         >
             <div className="flex items-center justify-between h-full px-4 md:px-6">
                 <div className="flex items-center gap-4">

@@ -1,4 +1,4 @@
-import { cn } from '../../lib/utils';
+import { cn } from '../../../lib/utils';
 import { MessageSquare, ShoppingCart, Truck, X } from 'lucide-react';
 
 const notifications = [

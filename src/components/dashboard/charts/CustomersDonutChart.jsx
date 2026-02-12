@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip, Legend, Sector } from 'recharts';
-import { customersData } from '../../data/mockData';
+import { customersData } from '../../../data/mockData';
 
 const COLORS = ['#F15A26', '#34c38f', '#5b73e8', '#f46a6a'];
 

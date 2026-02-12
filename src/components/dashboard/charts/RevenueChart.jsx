@@ -1,5 +1,5 @@
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
-import { chartData } from '../../data/mockData';
+import { chartData } from '../../../data/mockData';
 
 export default function RevenueChart() {
     return (

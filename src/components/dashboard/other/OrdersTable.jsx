@@ -1,5 +1,5 @@
-import { ordersData } from '../../data/mockData';
-import { cn } from '../../lib/utils';
+import { ordersData } from '../../../data/mockData';
+import { cn } from '../../../lib/utils';
 import { BadgeCheck, Clock, XCircle, Pencil } from 'lucide-react';
 
 const StatusBadge = ({ status }) => {
@@ -36,7 +36,7 @@ export default function OrdersTable() {
             </div>
 
             <div className="overflow-x-auto flex-1 custom-scrollbar">
-                <table className="w-full text-left border-collapse">
+                <table className="min-w-full text-left border-collapse">
                     <thead>
                         <tr className="bg-gray-50/50 dark:bg-gray-700/30 text-gray-500 dark:text-gray-400 text-xs font-bold uppercase tracking-wider sticky top-0 bg-white dark:bg-gray-800 z-10">
                             <th className="px-6 py-4">Պատվեր</th>
@@ -52,7 +52,7 @@ export default function OrdersTable() {
                         {ordersData.map((order) => (
                             <tr
                                 key={order.id}
-                                className="hover:bg-[var(--color-gray)] dark:hover:bg-gray-700/50 transition-colors duration-200 text-sm text-gray-700 dark:text-gray-300 group"
+                                className="hover:bg-[var(--color-gray)] dark:hover:bg-gray-700/50 transition-colors duration-200 text-sm  text-gray-700 dark:text-gray-300 group"
                             >
                                 <td className="px-6 py-2 lg:py-2.5 font-semibold text-primary group-hover:text-primary/80 transition-colors">{order.id}</td>
                                 <td className="px-6 py-2 lg:py-2.5 text-gray-500 dark:text-gray-400">{order.date}</td>
@@ -63,7 +63,7 @@ export default function OrdersTable() {
                                     <StatusBadge status={order.status} />
                                 </td>
                                 <td className="px-6 py-2 lg:py-2.5 text-right">
-                                    <button className="p-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+                                    <button className="cursor-pointer p-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
                                         <Pencil className="w-4 h-4" />
                                     </button>
                                 </td>

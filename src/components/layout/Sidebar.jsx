@@ -23,13 +23,11 @@ export default function Sidebar({ isOpen, onClose, isCollapsed }) {
             <aside
                 className={cn(
                     "fixed top-0 left-0 bottom-0 z-50 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 shadow-xl lg:shadow-none overflow-hidden transition-all duration-300 ease-in-out",
-                    "w-full lg:w-[var(--sidebar-desktop-width)]",
+                    "w-full",
                     isOpen ? "translate-x-0" : "-translate-x-full",
-                    "lg:translate-x-0"
+                    "lg:translate-x-0",
+                    isCollapsed ? "lg:w-20" : "lg:w-60"
                 )}
-                style={{
-                    '--sidebar-desktop-width': isCollapsed ? '5rem' : '15rem',
-                }}
             >
                 <div className="flex items-center justify-between px-6 h-16 w-full lg:hidden border-b border-gray-200 dark:border-gray-700 absolute top-0 left-0 right-0 bg-white dark:bg-gray-800 z-50">
                     <div className="flex items-center gap-3">
@@ -75,38 +73,25 @@ export default function Sidebar({ isOpen, onClose, isCollapsed }) {
                                 href="#"
                                 title={isCollapsed ? item.label : ''}
                                 className={cn(
-                                    "flex items-center mb-3 py-3 font-bold rounded-lg group overflow-hidden",
+                                    "pl-4 pr-4 transition-[padding,background-color,color] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] flex items-center mb-3 py-3 font-bold rounded-lg group overflow-hidden",
                                     item.active
                                         ? "bg-primary/10 text-primary"
                                         : "text-gray-600 dark:text-gray-400 hover:bg-[var(--color-gray)] dark:hover:bg-gray-700/50 hover:text-gray-900 dark:hover:text-white"
                                 )}
-                                style={{
-                                    paddingLeft: '16px',
-                                    paddingRight: '16px',
-                                    transition: 'padding 300ms cubic-bezier(0.4, 0, 0.2, 1), background-color 200ms ease, color 200ms ease',
-                                }}
                             >
                                 <item.icon
                                     className={cn(
-                                        "shrink-0",
-                                        item.active ? "text-primary" : "text-gray-400 group-hover:text-gray-600 dark:text-gray-500 dark:group-hover:text-gray-300"
+                                        "w-5 h-5 shrink-0 transition-[width,height,margin-right] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]",
+                                        item.active ? "text-primary" : "text-gray-400 group-hover:text-gray-600 dark:text-gray-500 dark:group-hover:text-gray-300",
+                                        isCollapsed ? "mr-0" : "mr-3"
                                     )}
-                                    style={{
-                                        width: '20px',
-                                        height: '20px',
-                                        marginRight: isCollapsed ? '0' : '12px',
-                                        transition: 'width 300ms cubic-bezier(0.4, 0, 0.2, 1), height 300ms cubic-bezier(0.4, 0, 0.2, 1), margin-right 300ms cubic-bezier(0.4, 0, 0.2, 1)',
-                                    }}
                                 />
 
                                 <span
-                                    className="text-sm whitespace-nowrap"
-                                    style={{
-                                        opacity: isCollapsed ? 0 : 1,
-                                        maxWidth: isCollapsed ? '0' : '200px',
-                                        overflow: 'hidden',
-                                        transition: 'opacity 200ms ease, max-width 300ms cubic-bezier(0.4, 0, 0.2, 1)',
-                                    }}
+                                    className={cn(
+                                        "text-sm whitespace-nowrap overflow-hidden transition-[opacity,max-width] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]",
+                                        isCollapsed ? "opacity-0 max-w-0" : "opacity-100 max-w-[200px]"
+                                    )}
                                 >
                                     {item.label}
                                 </span>
@@ -118,22 +103,13 @@ export default function Sidebar({ isOpen, onClose, isCollapsed }) {
                         <div
                             className={cn(
                                 "flex items-center p-2 rounded-lg transition-all duration-300 ease-in-out group overflow-hidden hover:bg-[var(--color-gray)] dark:hover:bg-gray-700/50 cursor-pointer border border-transparent",
-                                isCollapsed ? "justify-center" : ""
+                                isCollapsed ? "justify-center px-0" : "px-3"
                             )}
-                            style={{
-                                paddingLeft: isCollapsed ? '0' : '12px',
-                                paddingRight: isCollapsed ? '0' : '12px',
-                                transition: 'padding 300ms cubic-bezier(0.4, 0, 0.2, 1)',
-                            }}
                         >
-                            <div className="shrink-0 rounded-full overflow-hidden bg-gray-200 dark:bg-gray-700 border border-gray-200 dark:border-gray-600"
-                                style={{
-                                    width: isCollapsed ? '36px' : '32px',
-                                    height: isCollapsed ? '36px' : '32px',
-                                    marginRight: isCollapsed ? '0' : '12px',
-                                    transition: 'width 300ms cubic-bezier(0.4, 0, 0.2, 1), height 300ms cubic-bezier(0.4, 0, 0.2, 1), margin-right 300ms cubic-bezier(0.4, 0, 0.2, 1)',
-                                }}
-                            >
+                            <div className={cn(
+                                "shrink-0 rounded-full overflow-hidden bg-gray-200 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 transition-[width,height,margin-right] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]",
+                                isCollapsed ? "w-9 h-9 mr-0" : "w-8 h-8 mr-3"
+                            )}>
                                 <img
                                     src="https://api.dicebear.com/7.x/avataaars/svg?seed=Jerry"
                                     alt="User"
@@ -142,16 +118,13 @@ export default function Sidebar({ isOpen, onClose, isCollapsed }) {
                             </div>
 
                             <div
-                                className="flex flex-col"
-                                style={{
-                                    opacity: isCollapsed ? 0 : 1,
-                                    maxWidth: isCollapsed ? '0' : '140px',
-                                    overflow: 'hidden',
-                                    transition: 'opacity 200ms ease, max-width 300ms cubic-bezier(0.4, 0, 0.2, 1)',
-                                }}
+                                className={cn(
+                                    "flex flex-col overflow-hidden transition-[opacity,max-width] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]",
+                                    isCollapsed ? "opacity-0 max-w-0" : "opacity-100 max-w-[140px]"
+                                )}
                             >
                                 <span className="text-sm font-bold text-gray-700 dark:text-gray-200 whitespace-nowrap">Admin</span>
-                                <span className="text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">Admin</span>
+                                <span className="text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">Կարեն</span>
                             </div>
                         </div>
                     </div>

@@ -1,10 +1,10 @@
 import Layout from '../components/layout/Layout';
-import StatCard from '../components/dashboard/StatCard';
-import RevenueChart from '../components/dashboard/RevenueChart';
-import OrdersTable from '../components/dashboard/OrdersTable';
-import SalesBarChart from '../components/dashboard/SalesBarChart';
-import CustomersDonutChart from '../components/dashboard/CustomersDonutChart';
-import ActivityLineChart from '../components/dashboard/ActivityLineChart';
+import StatCard from '../components/dashboard/cards/StatCard';
+import RevenueChart from '../components/dashboard/charts/RevenueChart';
+import OrdersTable from '../components/dashboard/other/OrdersTable';
+import SalesBarChart from '../components/dashboard/charts/SalesBarChart';
+import CustomersDonutChart from '../components/dashboard/charts/CustomersDonutChart';
+import ActivityLineChart from '../components/dashboard/charts/ActivityLineChart';
 import { statsData } from '../data/mockData';
 
 export default function Dashboard() {

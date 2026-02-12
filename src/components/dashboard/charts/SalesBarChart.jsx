@@ -1,5 +1,5 @@
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell } from 'recharts';
-import { salesData } from '../../data/mockData';
+import { salesData } from '../../../data/mockData';
 
 export default function SalesBarChart() {
     return (

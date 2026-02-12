@@ -7,13 +7,7 @@ export default function StatCard({ title, value, subtitle, badgeValue, badgeColo
 
     return (
         <div
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-[rgba(241,90,38,0.5)] transition-all duration-300 group relative overflow-hidden"
-            style={{
-                backgroundImage: "url('/wave.png')",
-                backgroundSize: 'cover',
-                backgroundPosition: 'center bottom -10px',
-                backgroundRepeat: 'no-repeat',
-            }}
+            className="bg-white dark:bg-gray-800 rounded-xl p-6 border border-[rgba(241,90,38,0.5)] transition-all duration-300 group relative overflow-hidden bg-[url('/wave.png')] bg-cover bg-[center_bottom_-10px] bg-no-repeat"
         >
             <div className="flex justify-between items-start relative z-10">
                 <div>

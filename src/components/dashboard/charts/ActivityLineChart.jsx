@@ -1,5 +1,5 @@
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
-import { activityData } from '../../data/mockData';
+import { activityData } from '../../../data/mockData';
 
 export default function ActivityLineChart() {
     return (
